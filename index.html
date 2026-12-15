@@ -79,6 +79,10 @@ h1 .hl{position:relative;white-space:nowrap;color:var(--green)}
 h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:9px;background:linear-gradient(90deg,#FCE3A1,#F9CF6B);z-index:-1;border-radius:3px;opacity:.85}
 .subtitle{font-size:15.5px;line-height:1.62;color:var(--ink-soft);font-weight:400}
 .subtitle b{color:var(--ink);font-weight:600}
+.empathy-box{margin-top:18px;background:#FEF0E9;border:1px solid #F9D8C6;border-radius:18px;padding:16px 18px}
+.empathy-box p{font-size:13.5px;line-height:1.6;color:var(--ink-soft);margin-bottom:7px}
+.empathy-box p b{color:var(--ink);font-weight:700}
+.empathy-box .empathy-close{margin-bottom:0;font-weight:700;color:var(--green-deep)}
 
 /* Livro (mockup em CSS) */
 .book-scene{position:relative;display:flex;justify-content:center;padding:30px 0 6px;perspective:900px}
@@ -186,6 +190,19 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:9px;
 .insight h5{font-size:13px;font-weight:800;color:var(--green-deep);margin-bottom:7px;display:flex;gap:8px;align-items:center}
 .insight p{font-size:13.5px;line-height:1.65;color:var(--ink-soft)}
 
+.gain-box{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.gain-box h5{font-size:11px;font-weight:700;letter-spacing:1.3px;color:var(--muted);text-transform:uppercase;margin-bottom:13px}
+.gain-row{border-radius:16px;padding:14px 15px}
+.gain-row span{display:block;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:5px}
+.gain-row p{font-size:13.5px;line-height:1.65;color:var(--ink-soft)}
+.gain-row.pain{background:#FEF0E9;border:1px solid #F9D8C6}
+.gain-row.pain span{color:var(--coral)}
+.gain-row.gain{background:var(--sage-soft);border:1px solid #CFE6D8}
+.gain-row.gain span{color:var(--green)}
+.gain-arrow{text-align:center;color:var(--coral);font-weight:800;padding:5px 0;font-size:15px;line-height:1}
+.offer-reminder{text-align:center;font-size:13.5px;font-weight:600;font-style:italic;color:var(--gold);line-height:1.55;margin-top:18px;padding:0 10px}
+
+
 
 /* Linha do tempo: cada resposta guia a próxima pergunta */
 .chain{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
@@ -290,12 +307,18 @@ body.result-active footer{padding-bottom:104px}
   <main>
     <!-- ===== 1) PRIMEIRA PÁGINA ===== -->
     <section id="screen-intro" class="screen active">
-      <span class="badge"><span class="dot"></span> QUIZ GRATUITO · 4 PERGUNTAS</span>
-      <h1>Descubra como controlar suas emoções em <span class="hl">21 dias</span></h1>
-      <p class="subtitle">Responda <b>4 perguntas rápidas</b> e receba um <b>diagnóstico do seu perfil emocional</b> — com o plano ideal para você voltar a viver em paz.</p>
+      <span class="badge"><span class="dot"></span> QUIZ GRATUITO · 4 PERGUNTAS · 1 MINUTO</span>
+      <h1>Recupere o controle das suas emoções em <span class="hl">21 dias</span></h1>
+      <p class="subtitle">Em <b>1 minuto</b>, descubra o que está tirando sua paz, o que alimenta esse padrão — e o <b>primeiro passo para virar o jogo</b> e viver mais leve.</p>
+
+      <div class="empathy-box" aria-label="Para quem está passando por um término ou se sente incapaz">
+        <p>💔 <b>Se você terminou um amor</b> e não para de reviver a conversa à noite…</p>
+        <p>🪞 <b>Se você se olha no espelho</b> e sente que não é capaz, que é um peso para todo mundo…</p>
+        <p class="empathy-close">Este quiz foi feito para você. Sem julgamento — um passo de cada vez.</p>
+      </div>
 
       <div class="book-scene">
-        <div class="chip-float c1">🧘 <span>5–10 min<small>por dia, sem complicação</small></span></div>
+        <div class="chip-float c1">🧘 <span>5–10 min<small>por dia — cabe na sua rotina</small></span></div>
         <div class="book" role="img" aria-label="Capa do Manual de Controle Emocional — 21 dias">
           <div class="book-in">
             <div class="book-top">MÉTODO · 21 DIAS</div>
@@ -310,14 +333,14 @@ body.result-active footer{padding-bottom:104px}
       </div>
 
       <ul class="benefits">
-        <li><span class="check">✓</span><span>Entenda o que realmente <b>desencadeia</b> suas emoções</span></li>
-        <li><span class="check">✓</span><span>Acalme a mente em minutos, <b>onde você estiver</b></span></li>
-        <li><span class="check">✓</span><span>Pare de reagir no impulso e <b>responda com leveza</b></span></li>
+        <li><span class="check">✓</span><span>Pare de <b>explodir, calar ou remoer</b> — e se arrepender depois</span></li>
+        <li><span class="check">✓</span><span>Acalme a mente em minutos e <b>durma com a cabeça leve</b></span></li>
+        <li><span class="check">✓</span><span>Reaja com calma, fale com firmeza e <b>recupere sua paz</b></span></li>
       </ul>
 
-      <button type="button" class="cta pulse" id="btn-start">Começar o quiz <span class="arrow">→</span></button>
+      <button type="button" class="cta pulse" id="btn-start">Descobrir meu perfil agora <span class="arrow">→</span></button>
       <div class="microtrust">
-        <span>⏱️ Leva menos de 1 minuto</span>
+        <span>⏱️ Resultado em 1 minuto</span>
         <span>🔒 Anônimo, sem cadastro</span>
         <span>📱 100% no celular</span>
       </div>
@@ -329,7 +352,7 @@ body.result-active footer{padding-bottom:104px}
         <button type="button" class="back-btn" id="btn-back" aria-label="Voltar">←</button>
         <div>
           <div class="quiz-step">Pergunta <b id="q-current">1</b> de 4</div>
-          <div style="font-size:11px;color:var(--muted);font-weight:500">Responda com o coração, sem pensar demais</div>
+          <div style="font-size:11px;color:var(--muted);font-weight:500">Responda pelo que você sente — não pelo que gostaria de sentir</div>
         </div>
       </div>
       <div class="progress" aria-hidden="true"><i id="progress-fill"></i></div>
@@ -338,7 +361,7 @@ body.result-active footer{padding-bottom:104px}
       <h2 class="q-title" id="q-title"></h2>
       <p class="q-sub" id="q-sub"></p>
       <div class="options" id="q-options"></div>
-      <p class="q-hint">👆 Toque em uma resposta para continuar</p>
+      <p class="q-hint">👆 Toque na resposta que mais parece com a sua vida hoje</p>
     </section>
 
     <!-- ===== 3) ANALISANDO ===== -->
@@ -348,11 +371,11 @@ body.result-active footer{padding-bottom:104px}
           <div class="ring"></div><div class="ring r2"></div><div class="core">🌿</div>
         </div>
         <h2>Respire fundo…</h2>
-        <p>Estamos analisando suas respostas</p>
+        <p>Estamos cruzando suas respostas para montar seu diagnóstico</p>
         <div class="check-list">
-          <div class="check-item" data-check><span class="tick">✓</span> Identificando seu perfil emocional</div>
-          <div class="check-item" data-check><span class="tick">✓</span> Medindo ansiedade, irritação e sobrecarga</div>
-          <div class="check-item" data-check><span class="tick">✓</span> Montando seu plano de 21 dias ideal</div>
+          <div class="check-item" data-check><span class="tick">✓</span> Identificando o que está tirando sua paz</div>
+          <div class="check-item" data-check><span class="tick">✓</span> Medindo o peso que você carrega hoje</div>
+          <div class="check-item" data-check><span class="tick">✓</span> Preparando seu caminho para viver mais leve</div>
         </div>
       </div>
     </section>
@@ -361,29 +384,36 @@ body.result-active footer{padding-bottom:104px}
     <section id="screen-result" class="screen">
       <span class="badge result-badge"><span class="dot"></span> DIAGNÓSTICO PRONTO</span>
       <div class="profile-emoji" id="profile-emoji">🌿</div>
-      <div class="result-kicker">Seu perfil emocional é</div>
+      <div class="result-kicker">Seu diagnóstico emocional</div>
       <h2 class="profile-title" id="profile-title"></h2>
       <p class="profile-desc" id="profile-desc"></p>
       <div class="motivation" id="motivation-badge" style="display:none"></div>
 
       <div class="metrics">
-        <h5>📊 Seu mapa emocional hoje</h5>
+        <h5>📊 O peso que você carrega hoje</h5>
         <div id="metrics-list"></div>
       </div>
 
       <div class="chain">
         <h5>🧭 Como chegamos ao seu diagnóstico</h5>
         <div id="chain-list"></div>
-        <p class="chain-note">Cada resposta guiou a próxima pergunta — exatamente como o manual funciona: um passo de cada vez, no seu ritmo.</p>
+        <p class="chain-note">Viu? Nada aqui foi por acaso: cada resposta guiou a próxima — e o manual faz o mesmo com você, um passo de cada vez.</p>
       </div>
 
       <div class="insight">
-        <h5>💡 O que isso significa para você</h5>
+        <h5>💡 Por que isso acontece com você</h5>
         <p id="profile-insight"></p>
       </div>
 
+      <div class="gain-box">
+        <h5>🔄 Da dor de hoje para a leveza em 21 dias</h5>
+        <div class="gain-row pain"><span>😣 Hoje, você sente</span><p id="pain-text"></p></div>
+        <div class="gain-arrow">↓</div>
+        <div class="gain-row gain"><span>🌿 Em 21 dias, você aprende a</span><p id="gain-text"></p></div>
+      </div>
+
       <div class="offer">
-        <span class="offer-label">PLANO RECOMENDADO PARA VOCÊ</span>
+        <span class="offer-label">SEU PLANO DE SAÍDA · 21 DIAS</span>
         <div class="offer-bookrow">
           <div class="mini-book" aria-hidden="true"><span>21 DIAS</span><b>MANUAL DE<br>CONTROLE<br><em>EMOCIONAL</em></b></div>
           <div>
@@ -393,29 +423,30 @@ body.result-active footer{padding-bottom:104px}
         </div>
 
         <div class="journey">
-          <div class="phase"><b>DIAS 1–7</b><span>🌱 Acalmar</span><small>Saia do piloto automático</small></div>
-          <div class="phase"><b>DIAS 8–14</b><span>🧭 Compreender</span><small>Entenda seus gatilhos</small></div>
-          <div class="phase"><b>DIAS 15–21</b><span>🦋 Florescer</span><small>Reaja com leveza</small></div>
+          <div class="phase"><b>DIAS 1–7</b><span>🌱 Acalmar</span><small>Silencie o barulho na cabeça</small></div>
+          <div class="phase"><b>DIAS 8–14</b><span>🧭 Entender</span><small>Descubra seus gatilhos e padrões</small></div>
+          <div class="phase"><b>DIAS 15–21</b><span>🦋 Leveza</span><small>Reaja com calma, sem se arrepender</small></div>
         </div>
 
         <ul class="offer-list">
-          <li><span class="check">✓</span><span><b>Manual digital completo</b> com o plano dia a dia dos 21 dias</span></li>
-          <li><span class="check">✓</span><span>Exercícios práticos de <b>5 a 10 minutos</b> por dia</span></li>
-          <li><span class="check">✓</span><span>Técnicas de respiração e aterramento para <b>acalmar na hora</b></span></li>
-          <li><span class="check">✓</span><span>Diário emocional guiado para <b>organizar a mente</b></span></li>
-          <li><span class="check">✓</span><span>Acesso imediato no celular, tablet ou computador</span></li>
+          <li><span class="check">✓</span><span><b>Manual digital completo</b>: o que fazer em cada um dos 21 dias, sem precisar pensar duas vezes</span></li>
+          <li><span class="check">✓</span><span>Exercícios de <b>5 a 10 minutos por dia</b> — cabem até na rotina mais cheia</span></li>
+          <li><span class="check">✓</span><span>Técnicas para <b>acalmar na hora</b>: respiração e aterramento para quando a emoção aperta</span></li>
+          <li><span class="check">✓</span><span>Diário emocional guiado para <b>tirar o peso da cabeça</b> e dormir mais leve</span></li>
+          <li><span class="check">✓</span><span><b>Acesso imediato</b> no celular: comece hoje, onde você estiver</span></li>
         </ul>
 
         <div class="guarantee">
           <div class="seal">🛡️</div>
           <div>
             <b>Risco zero · Garantia de 7 dias</b>
-            <small>Se não for para você, basta solicitar o reembolso pela Kiwify dentro de 7 dias. Sem perguntas, sem burocracia.</small>
+            <small>Entre, leia, pratique. Se não sentir que é para você, a Kiwify devolve seu dinheiro em até 7 dias. Sem perguntas, sem burocracia.</small>
           </div>
         </div>
 
-        <a class="cta final pulse" href="https://pay.kiwify.com.br/Y1yak0V" target="_blank" rel="noopener">Quero meu manual agora <span class="arrow">→</span></a>
-        <p class="cta-sub">🔒 Pagamento 100% seguro pela <b>Kiwify</b> · Acesso liberado na hora<br>Pix, cartão ou boleto bancário</p>
+        <p class="offer-reminder">“Daqui a 21 dias, você vai desejar ter começado hoje.”</p>
+        <a class="cta final pulse" href="https://pay.kiwify.com.br/Y1yak0V" target="_blank" rel="noopener">Quero recuperar minha paz <span class="arrow">→</span></a>
+        <p class="cta-sub">🔒 Pagamento seguro na Kiwify · Liberação imediata após pagar<br>Pix, cartão ou boleto · Comece hoje, no seu ritmo</p>
       </div>
 
       <button type="button" class="restart" id="btn-restart">↺ Refazer o quiz</button>
@@ -436,8 +467,8 @@ body.result-active footer{padding-bottom:104px}
 
 <!-- CTA fixo do resultado -->
 <div class="sticky-cta" id="sticky-cta">
-  <a class="cta" href="https://pay.kiwify.com.br/Y1yak0V" target="_blank" rel="noopener">Quero meu manual agora <span class="arrow">→</span></a>
-  <small>🔒 Pagamento seguro pela Kiwify · 🛡️ Garantia de 7 dias</small>
+  <a class="cta" href="https://pay.kiwify.com.br/Y1yak0V" target="_blank" rel="noopener">Quero recuperar minha paz <span class="arrow">→</span></a>
+  <small>🔒 Pagamento seguro na Kiwify · 🛡️ Garantia de 7 dias · Acesso imediato</small>
 </div>
 
 <!-- ===== MODAL: PRIVACIDADE ===== -->
@@ -449,7 +480,7 @@ body.result-active footer{padding-bottom:104px}
     <h4>1. O que coletamos neste quiz</h4>
     <p>Este quiz roda <b>100% no seu navegador</b>. Suas respostas são usadas apenas para montar o seu diagnóstico na mesma tela e <b>não são enviadas para servidores, não exigem cadastro e não são armazenadas</b>. Ao fechar a página, tudo é apagado.</p>
     <h4>2. Dados na compra</h4>
-    <p>Ao clicar em “Quero meu manual agora”, você é direcionado à página de pagamento da <b>Kiwify</b>. Nesse ambiente, os dados pessoais e de pagamento são coletados e tratados diretamente pela Kiwify, conforme a política de privacidade dela.</p>
+    <p>Ao clicar em “Quero recuperar minha paz”, você é direcionado à página de pagamento da <b>Kiwify</b>. Nesse ambiente, os dados pessoais e de pagamento são coletados e tratados diretamente pela Kiwify, conforme a política de privacidade dela.</p>
     <ul>
       <li>Nome, e-mail e dados de pagamento: apenas na Kiwify, para processar sua compra;</li>
       <li>Não vendemos, alugamos ou compartilhamos seus dados com terceiros para fins de marketing.</li>
@@ -494,7 +525,7 @@ var Q1 = {
   options:[
     {emoji:'😰', label:'Ansioso(a)', desc:'Preocupado(a) quase o tempo todo', value:'q1-ansioso', cat:'ansiedade'},
     {emoji:'😤', label:'Irritado(a)', desc:'Qualquer coisa pequena já me estoura', value:'q1-irritado', cat:'irritacao'},
-    {emoji:'😔', label:'Triste / desanimado(a)', desc:'Sem energia e sem vontade de fazer as coisas', value:'q1-triste', cat:'tristeza'},
+    {emoji:'💔', label:'Triste / coração partido', desc:'Saudade de um amor — ou sensação de não ser capaz de nada', value:'q1-triste', cat:'tristeza'},
     {emoji:'😩', label:'Sobrecarregado(a)', desc:'Cansado(a) mentalmente, sem pausa', value:'q1-sobrecarregado', cat:'sobrecarga'}
   ]
 };
@@ -504,7 +535,7 @@ var Q2_BY_CAT = {
   ansiedade:{
     icon:'🌀',
     title:'Você disse que se sente ansioso(a). O que mais alimenta essa ansiedade?',
-    sub:'Pense no momento em que a preocupação aperta mais forte…',
+    sub:'Pense naquela hora do dia em que a preocupação aperta e a cabeça não para…',
     options:[
       {emoji:'🌀', label:'Pensamentos que não param', desc:'Reviver situações e imaginar o pior', value:'q2-ans-pensamentos', cat:'ansiedade', lead:'os pensamentos não param'},
       {emoji:'🌙', label:'Não conseguir relaxar', desc:'Corpo cansado, mas mente acelerada', value:'q2-ans-relaxar', cat:'sobrecarga', lead:'a mente não desliga nem para descansar'},
@@ -515,7 +546,7 @@ var Q2_BY_CAT = {
   irritacao:{
     icon:'💥',
     title:'Você disse que se sente irritado(a). O que mais tira você do sério?',
-    sub:'Qual situação faz a sua irritação subir mais rápido?',
+    sub:'Aquela situação que faz o pavio encurtar na hora. Qual é a maior para você?',
     options:[
       {emoji:'💥', label:'Qualquer contrariedade', desc:'Pequenas coisas já viram explosão', value:'q2-irr-contrariedade', cat:'irritacao', lead:'qualquer contrariedade te tira do sério'},
       {emoji:'🗣️', label:'Sentir que não te ouvem', desc:'Falar e ser ignorado(a) ou interrompido(a)', value:'q2-irr-nao-ouvem', cat:'irritacao', lead:'você sente que não te ouvem'},
@@ -525,19 +556,19 @@ var Q2_BY_CAT = {
   },
   tristeza:{
     icon:'😔',
-    title:'Você disse que se sente triste / desanimado(a). O que tem pesado mais?',
-    sub:'No fundo, o que tem tirado a sua energia ultimamente?',
+    title:'Você disse que se sente triste, de coração partido. O que tem pesado mais no seu peito?',
+    sub:'Seja sincero(a) com você: o que tem roubado sua energia, sua vontade — e a sua paz?',
     options:[
-      {emoji:'😔', label:'Desânimo para tudo', desc:'Até o que você gostava perdeu a graça', value:'q2-tri-desanimo', cat:'tristeza', lead:'bate um desânimo até para o que você gostava'},
+      {emoji:'💔', label:'Não parar de pensar no término', desc:'Reviver a conversa e o que podia ter sido diferente', value:'q2-tri-termino', cat:'tristeza', lead:'você não para de pensar no término e no que podia ter sido diferente'},
+      {emoji:'🪞', label:'Se sentir incapaz, um peso', desc:'Olhar para si e pensar: “não presto para nada”', value:'q2-tri-incapaz', cat:'tristeza', lead:'você se sente incapaz, um peso para todo mundo'},
       {emoji:'🤐', label:'Guardar tudo sozinho(a)', desc:'Não conseguir falar o que sente', value:'q2-tri-guardar', cat:'tristeza', lead:'você guarda tudo sozinho(a)'},
-      {emoji:'😩', label:'Cansaço emocional', desc:'Sem força nem para descansar direito', value:'q2-tri-cansaco', cat:'sobrecarga', lead:'o cansaço emocional não passa'},
-      {emoji:'🌀', label:'Pensamentos negativos', desc:'Se cobrar e se culpar o tempo todo', value:'q2-tri-pensamentos', cat:'ansiedade', lead:'os pensamentos negativos tomam conta'}
+      {emoji:'😔', label:'Desânimo para tudo', desc:'Até o que você gostava perdeu a graça', value:'q2-tri-desanimo', cat:'tristeza', lead:'bate um desânimo até para o que você gostava'}
     ]
   },
   sobrecarga:{
     icon:'😩',
     title:'Você disse que se sente sobrecarregado(a). O que tem te sobrecarregado mais?',
-    sub:'Onde está concentrada a maior parte do seu peso hoje?',
+    sub:'Onde está pesando mais na sua vida hoje? Escolha sem pensar demais.',
     options:[
       {emoji:'💼', label:'Excesso de tarefas', desc:'Trabalho, casa e cobranças sem pausa', value:'q2-sob-tarefas', cat:'sobrecarga', lead:'as tarefas e cobranças não param'},
       {emoji:'🧠', label:'Mente que não desliga', desc:'Mil coisas ao mesmo tempo, o tempo todo', value:'q2-sob-mente', cat:'ansiedade', lead:'sua mente não desliga'},
@@ -575,13 +606,13 @@ var Q3_BY_CAT = {
   },
   tristeza:{
     icon:'💔',
-    title:'Quando bate aquela tristeza, o que você costuma fazer?',
+    title:'Quando a dor aperta, o que você acaba fazendo?',
     sub:'',
     options:[
       {emoji:'🤐', label:'Guardar tudo para si', desc:'Engolir, calar e sofrer por dentro', value:'q3-tri-guardar', cat:'tristeza', react:'guardar tudo para si', lead4:'colocar para fora o que sente, sem se fechar'},
-      {emoji:'😢', label:'Chorar escondido(a)', desc:'Desabafar só quando ninguém vê', value:'q3-tri-chorar', cat:'tristeza', react:'chorar escondido(a)', lead4:'acolher a tristeza sem se esconder dela'},
-      {emoji:'🌧️', label:'Se fechar para o mundo', desc:'Cancelar planos e se isolar', value:'q3-tri-fechar', cat:'tristeza', react:'se fechar para o mundo', lead4:'pedir acolhimento em vez de se isolar'},
-      {emoji:'😤', label:'Ficar irritado(a) sem motivo', desc:'A tristeza sai como impaciência', value:'q3-tri-irritado', cat:'irritacao', react:'descontar a tristeza como irritação', lead4:'perceber a tristeza antes que ela vire irritação'}
+      {emoji:'😢', label:'Chorar escondido(a)', desc:'Esconder as lágrimas para ninguém perceber', value:'q3-tri-chorar', cat:'tristeza', react:'chorar escondido(a)', lead4:'acolher a dor sem se esconder dela'},
+      {emoji:'🌧️', label:'Ficar revivendo o término', desc:'Relendo mensagens e se perguntando “e se...?”', value:'q3-tri-fechar', cat:'tristeza', react:'reviver o término e ficar preso(a) ao “e se...”', lead4:'fechar esse ciclo e voltar a viver o presente'},
+      {emoji:'😤', label:'Se cobrar como incapaz', desc:'Pensar “não presto para nada” o tempo todo', value:'q3-tri-incapaz', cat:'tristeza', react:'se diminuir pensando que não presta para nada', lead4:'reconhecer seu valor em pequenas vitórias diárias'}
     ]
   },
   sobrecarga:{
@@ -598,10 +629,10 @@ var Q3_BY_CAT = {
 };
 
 var Q4_OPTIONS = [
-  {emoji:'🌱', label:'Só um pouco', desc:'Quero entender melhor as minhas emoções', value:'q4-1', cat:null, urgency:1},
-  {emoji:'🌿', label:'Moderadamente', desc:'Quero me sentir mais leve no dia a dia', value:'q4-2', cat:null, urgency:2},
-  {emoji:'🔥', label:'Muito', desc:'Preciso parar de me sentir assim — começando agora', value:'q4-3', cat:null, urgency:3},
-  {emoji:'🦋', label:'Completamente', desc:'Quero transformar minha vida emocional', value:'q4-4', cat:null, urgency:4}
+  {emoji:'🌱', label:'Sim, quero começar devagar', desc:'Um pouco por dia, no meu ritmo', value:'q4-1', cat:null, urgency:1},
+  {emoji:'🌿', label:'Sim, quero me sentir mais leve', desc:'Com passos simples e guiados', value:'q4-2', cat:null, urgency:2},
+  {emoji:'🔥', label:'Sim, preciso muito disso', desc:'Quero parar com esse padrão — começando agora', value:'q4-3', cat:null, urgency:3},
+  {emoji:'🦋', label:'Sim, quero essa virada por completo', desc:'21 dias para transformar minha vida emocional', value:'q4-4', cat:null, urgency:4}
 ];
 
 function dominantCat(list){
@@ -633,15 +664,15 @@ function getQuestion(idx){
     return {
       icon: base.icon,
       title: base.title,
-      sub: a1.lead ? ('Pense em quando ' + a1.lead + '. O que você faz nesses momentos?') : base.sub,
+      sub: a1.lead ? ('Pense em quando ' + a1.lead + '. Nessas horas, o que você acaba fazendo?') : base.sub,
       options: base.options
     };
   }
   /* idx === 3 */
   return {
     icon:'🎯',
-    title: a2.lead4 ? ('E se, nos próximos 21 dias, você aprendesse a ' + a2.lead4 + '?') : 'Quanto você quer mudar isso nos próximos 21 dias?',
-    sub: a2.react ? ('Hoje, você costuma ' + a2.react + '. Com passos curtos e guiados, esse padrão pode começar a mudar já na primeira semana.') : 'Sem julgamento: só a sua verdade de agora.',
+    title: a2.lead4 ? ('Você quer aprender a ' + a2.lead4 + '?') : 'Você quer mudar esse padrão nos próximos 21 dias?',
+    sub: a2.react ? ('Hoje, você costuma ' + a2.react + '. É exatamente isso que o plano de 21 dias vai te ensinar — passo a passo, em poucos minutos por dia.') : 'Sem julgamento: só a sua verdade de agora.',
     options: Q4_OPTIONS
   };
 }
@@ -651,26 +682,34 @@ var PROFILES = {
   ansiedade:{
     emoji:'😰', title:'Perfil Ansioso',
     desc:'Sua mente vive no futuro: preocupação constante, antecipação do pior e uma sensação de alerta que quase nunca desliga — mesmo quando está tudo bem.',
-    insight:'O problema não é você ser "fraco(a)". É uma mente que aprendeu a se defender o tempo todo e nunca teve pausa para aprender outro caminho. Com treino diário curto, esse alerta pode ir diminuindo, dia após dia.',
-    focus:'o plano começa por acalmar a mente: técnicas rápidas de respiração e aterramento (<b>"para na hora"</b>) e um diário guiado para esvaziar a cabeça antes de dormir.'
+    insight:'Ansiedade não é frescura nem fraqueza: é a sua mente tentando te proteger o tempo todo — e descansando nunca. O custo disso é alto: sono agitado, tensão no corpo e dias inteiros vivendo no futuro, em vez de viver o presente.',
+    focus:'o plano começa por <b>desligar o alarme</b>: técnicas rápidas para acalmar a mente na hora, esvaziar a cabeça antes de dormir e parar de viver antecipando o pior.',
+    pain:'Você vive em alerta: remói conversas, imagina o pior, tenta controlar tudo — e vai para a cama com a cabeça a mil, acordando já cansado(a).',
+    gain:'Você aprende a <b>pausar, respirar e soltar</b> o que não está no seu controle — para fechar o dia em paz e voltar a viver o presente.'
   },
   irritacao:{
     emoji:'😤', title:'Perfil Reativo',
     desc:'Você sente tudo muito rápido e intenso. A emoção chega, o corpo esquenta… e a reação vem antes de você perceber — depois bate o arrependimento.',
-    insight:'Quem reage no impulso não tem falta de caráter: tem emoção sem ritmo. Quando você aprende a criar um espaço de segundos entre sentir e responder, tudo muda — nas palavras, nas relações e na sua paz.',
-    focus:'o plano começa pela <b>pausa de 90 segundos</b>: identificar o gatilho, respirar e responder com clareza em vez de explodir — e se arrepender depois.'
+    insight:'Quem explode rápido não é uma pessoa má: é alguém que sente tudo em volume máximo, sem ter aprendido a colocar uma pausa entre o sentimento e a resposta. O preço aparece depois — nas palavras que você queria não ter dito e na culpa que fica martelando.',
+    focus:'o plano começa pela <b>pausa de 90 segundos</b>: perceber o gatilho antes da explosão, respirar, responder com firmeza — e parar de se arrepender do que falou.',
+    pain:'Você sente tudo rápido demais: qualquer contrariedade vira explosão, a palavra sai antes de pensar — e depois vem a culpa martelando por horas.',
+    gain:'Você aprende a criar espaço entre sentir e responder: fala com firmeza e clareza, sem explodir — e sem aquele arrependimento depois.'
   },
   tristeza:{
     emoji:'😔', title:'Perfil Sensível',
-    desc:'Você absorve tudo com o coração. Guarda o que sente, chora em silêncio e, muitas vezes, desanima até de coisas que antes você amava fazer.',
-    insight:'Sensibilidade não é defeito — é uma força quando bem cuidada. O que falta não é "ser forte": é aprender a nomear, acolher e soltar o que você sente, em vez de carregar tudo sozinho(a).',
-    focus:'o plano começa pelo acolhimento: exercícios para <b>nomear e liberar emoções</b>, microvitórias diárias e uma rotina leve para reencontrar energia e vontade.'
+    desc:'Você pode estar carregando a dor de um término que ainda não cicatrizou, a saudade de quem foi embora — ou aquela sensação cruel de se olhar e não se sentir suficiente. E guardar tudo sozinho(a) torna esse peso ainda maior.',
+    insight:'Sentir essa dor não significa que você é incapaz ou um peso para os outros: significa que você amou, que se importa e que está cansado(a) de carregar tudo por dentro. O problema nunca foi o seu valor — é ficar preso(a) revivendo o que já passou, sem um caminho para soltar, se reerguer e voltar a se enxergar com respeito.',
+    focus:'o plano começa pelo <b>acolhimento e pelo fechamento do ciclo</b>: soltar o que você não pode mais mudar, parar de se diminuir e reconstruir sua autoconfiança em pequenas vitórias diárias — no seu ritmo, sem se cobrar perfeição.',
+    pain:'Você revive o término, chora escondido, se fecha para o mundo — e ainda se olha no espelho pensando que não presta para nada. Isso cansa o coração e a alma.',
+    gain:'Você aprende a <b>fechar esse ciclo com dignidade</b>, reconhecer o seu valor nas pequenas vitórias e voltar a se enxergar como alguém capaz — e merecedor(a) de paz.'
   },
   sobrecarga:{
     emoji:'😩', title:'Perfil Sobrecarregado',
     desc:'Mente cheia, corpo cansado e nenhum momento de pausa de verdade. É como viver com mil abas abertas ao mesmo tempo — sem conseguir fechar nenhuma.',
-    insight:'Não é preguiça nem falta de força: é exaustão emocional. Antes de "dar conta de tudo", seu sistema precisa de pausas reais. Com poucos minutos por dia, essa sobrecarga pode começar a aliviar.',
-    focus:'o plano começa pela <b>recuperação</b>: rituais leves de 5 a 10 minutos para desligar a mente, organizar o dia e recuperar sua energia emocional.'
+    insight:'Não é preguiça e não é falta de força: é exaustão. Quem vive no automático carregando tudo ao mesmo tempo paga com sono ruim, irritação fácil e aquela sensação de nunca conseguir descansar de verdade.',
+    focus:'o plano começa pela <b>recuperação</b>: pausas reais de poucos minutos, mente organizada e um passo de cada vez — para você voltar a ter energia, mesmo com a rotina cheia.',
+    pain:'Você acorda cansado(a), vive no automático, carrega mil tarefas na cabeça — e nem o descanso parece suficiente para recarregar.',
+    gain:'Você aprende a <b>priorizar sem se atropelar</b>, desligar a mente de verdade e recuperar energia — um dia de cada vez, sem virar sua rotina de cabeça para baixo.'
   }
 };
 
@@ -773,10 +812,12 @@ function buildResult(){
   var ra1 = answers[0] || {}, ra2 = answers[1] || {}, ra3 = answers[2] || {};
   var cycleText = '';
   if(ra1.label && ra2.lead && ra3.react){
-    cycleText = 'Repare no ciclo que você descreveu: você se sente ' + ra1.label.toLowerCase() + ', principalmente quando ' + ra2.lead + ' — e, nesses momentos, costuma ' + ra3.react + '. ';
+    cycleText = 'Repare no ciclo que está te prendendo: você se sente ' + ra1.label.toLowerCase() + ', principalmente quando ' + ra2.lead + ' — e, nesses momentos, costuma ' + ra3.react + '. ';
   }
   $('profile-insight').textContent = cycleText + p.insight;
   $('plan-focus').innerHTML = 'Para <b>o seu perfil</b>, ' + p.focus + (ra2.lead && ra3.react ? ' O plano começa exatamente aí: quando ' + ra2.lead + ', você terá um passo a passo guiado para não ' + ra3.react + '.' : '');
+  $('pain-text').innerHTML = p.pain || '';
+  $('gain-text').innerHTML = p.gain || (ra3.lead4 ? 'Aprender a ' + ra3.lead4 : '');
 
   var chainData = [];
   if(ra1.label) chainData.push([ra1.emoji, 'Você se sente', ra1.label]);
@@ -794,13 +835,13 @@ function buildResult(){
   var badge = $('motivation-badge');
   if(urgency >= 3){
     badge.style.display = 'inline-flex';
-    badge.textContent = '🔥 Motivação alta: você não quer só entender — quer mudar';
+    badge.textContent = '🔥 Você não quer só entender: você quer mudar. E esse é o melhor começo possível.';
   } else if(urgency === 2){
     badge.style.display = 'inline-flex';
-    badge.textContent = '🌿 Motivação em construção: perfeito para começar leve';
+    badge.textContent = '🌿 Você já deu o passo mais difícil: olhar para si com honestidade.';
   } else {
     badge.style.display = 'inline-flex';
-    badge.textContent = '🌱 Primeiro passo dado: curiosidade também é começo';
+    badge.textContent = '🌱 Curiosidade também é começo: você já está aqui, e isso importa.';
   }
 
   var list = $('metrics-list');
@@ -864,5 +905,5 @@ function closeModals(){
 }
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModals(); });
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a802d9ebfea427',t:'MTc5NzM2NDU4MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a802d9ebfea427',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a85cc60ef92380',t:'MTc5NzM2ODI2NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a85cc60ef92380',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
